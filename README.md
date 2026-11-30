@@ -4,6 +4,10 @@
 
 XRZero-G1 is a visual-inertial data collection system from the **X Square Robot Team**. It captures human demonstrations of tabletop and mobile manipulation without requiring a robot at the collection site, connecting portable data collection with robot policy learning and evaluation.
 
+## News
+
+- **2026-11-30:** Initialized the XRZero-G1 repository with the project overview and contributor information.
+
 ## Overview
 
 The system combines a head-mounted visual-inertial interface with two handheld grippers. Recordings bring together head and wrist views, tracked head and gripper motion, and gripper state. Supported hardware configurations also capture tactile or six-axis force/torque signals.
