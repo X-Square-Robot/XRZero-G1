@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XRZero-G1 | UMI Viewer</title>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="importmap">
+  {"imports":{"three":"/vendor/three/build/three.module.js",
+    "three/addons/":"/vendor/three/examples/jsm/"}}
+  </script>
+  <script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <p class="project">XRZero-G1 / UMI Viewer</p>
+    <h1 id="task">Episode replay</h1>
+    <p id="summary">Loading episode…</p>
+  </header>
+  <div class="workspace">
+    <section aria-labelledby="recording">
+      <h2 id="recording">VIO recording</h2>
+      <div class="cameras">
+        <figure><video id="head" muted playsinline preload="auto" aria-label="Head camera"></video><figcaption>Head camera</figcaption></figure>
+        <figure><video id="left_wrist" muted playsinline preload="auto" aria-label="Left wrist camera"></video><figcaption>Left wrist</figcaption></figure>
+        <figure><video id="right_wrist" muted playsinline preload="auto" aria-label="Right wrist camera"></video><figcaption>Right wrist</figcaption></figure>
+      </div>
+    </section>
+    <section aria-labelledby="kinematics">
+      <div class="section-heading">
+        <h2 id="kinematics">Whole-body replay</h2>
+      </div>
+      <div class="scene">
+        <canvas id="scene-canvas" aria-label="Interactive 3D replay of recorded hand, mobile base and lift motion" role="img"></canvas>
+        <p id="scene-note" role="status">Schematic base and lift · Recorded gripper poses</p>
+      </div>
+      <div class="readouts">
+        <p><span class="base-key">Base position</span> <output id="base-position">—</output></p>
+        <p><span class="base-key">Base heading</span> <output id="base-heading">—</output></p>
+        <p><span class="base-key">Lift displacement</span> <output id="lift-position">—</output></p>
+      </div>
+    </section>
+  </div>
+  <div class="transport" aria-label="Playback controls">
+    <button id="play" type="button" disabled>Play</button>
+    <button id="restart" type="button" disabled>Restart</button>
+    <label for="speed">Speed</label>
+    <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <input id="timeline" type="range" min="0" max="0" step="any" value="0" aria-label="Episode timeline">
+    <output id="time" for="timeline">0.00 s</output>
+  </div>
+  <section class="action-traces" aria-labelledby="action-traces-title">
+    <h2 id="action-traces-title">Action traces</h2>
+    <div class="trace-hand">
+      <h3>Left hand</h3>
+      <div class="trace-grid" id="left-traces"></div>
+    </div>
+    <div class="trace-hand">
+      <h3>Right hand</h3>
+      <div class="trace-grid" id="right-traces"></div>
+    </div>
+    <div class="trace-hand">
+      <h3>Mobile base and lift</h3>
+      <div class="trace-grid" id="mobility-traces"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

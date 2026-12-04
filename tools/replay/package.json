@@ -1,0 +1,7 @@
+{
+  "name": "xrzero-g1-replay",
+  "private": true,
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}

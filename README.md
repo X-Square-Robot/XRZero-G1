@@ -4,15 +4,24 @@
 
 XRZero-G1 is a visual-inertial data collection system from the **X Square Robot Team**. It captures human demonstrations of tabletop and mobile manipulation without requiring a robot at the collection site, connecting portable data collection with robot policy learning and evaluation.
 
+<p align="center">
+  <img src="assets/readme/zero-g1-first-person.jpg" alt="First-person view of the two XRZero-G1 capture grippers" width="960">
+</p>
+
 ## News
 
+- **2026-12-05** — Added the UMI Viewer and a converter for Zero-G1 VIO recordings in LeRobot v3.
 - **2026-11-30:** Initialized the XRZero-G1 repository with the project overview and contributor information.
 
 ## Overview
 
 The system combines a head-mounted visual-inertial interface with two handheld grippers. Recordings bring together head and wrist views, tracked head and gripper motion, and gripper state. Supported hardware configurations also capture tactile or six-axis force/torque signals.
 
-The workflow covers:
+<p align="center">
+  <img src="assets/readme/zero-g1-capture-kit.webp" alt="QUANXTA Zero-G1 head-mounted VIO tracker and two handheld grippers" width="560">
+</p>
+
+### Data pipeline
 
 - **Multimodal collection:** capture human demonstrations of single-arm, bimanual, and mobile manipulation.
 - **Motion processing:** align visual and motion streams, preserve calibration and coordinate conventions, and prepare trajectories for robot-specific action mapping.
@@ -20,13 +29,47 @@ The workflow covers:
 - **Policy adaptation:** use robot-free target-task demonstrations for post-training.
 - **Robot evaluation:** assess execution, task completion, generalization, and failure modes on the target platform.
 
+## Whole-body mobile manipulation
+
+The Zero-G1 interface records locomotion and bimanual manipulation within the same episode. In the technical blog's mobile pick-and-place example, the operator collects the demonstration with handheld grippers. The QUANTA X1 Pro then approaches, picks up, and places the object autonomously.
+
+| Human Demonstration | Autonomous Inference |
+| --- | --- |
+| ![Zero-G1 operator performing mobile pick and place](assets/readme/mobile-pick-and-place-human.gif) | ![QUANTA X1 Pro autonomously performing mobile pick and place](assets/readme/mobile-pick-and-place-inference.gif) |
+
+The clips loop independently.
+
 ## Training scope
 
 Robot-free target-task post-training means that the adaptation stage uses human demonstrations rather than robot demonstrations of the target task. Earlier pre-training stages may include robot data. Robot deployment still requires platform-specific calibration, action mapping, control integration, and real-robot evaluation.
 
-## Repository status
+## UMI Viewer
 
-This initial revision contains the project overview and contributor information. Implementation code, hardware files, datasets, training configurations, and quantitative evaluation results are not included in this revision.
+The UMI Viewer reads [LeRobotDataset v3.0](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) Parquet files, episode metadata, and aligned MP4 video. Three camera views play alongside a 3D reconstruction of the recorded trajectories and plots for the wrists, grippers, planar base, and lift.
+
+Install Python 3.10 or later and Node.js 20 or later. From the repository root, install the viewer dependencies.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r tools/replay/requirements.txt
+npm ci --prefix tools/replay
+```
+
+Convert a Zero-G1 recording and start playback. The input directory must contain the pose JSON, task instruction, and synchronized head-left and wrist MP4 streams. The converter resamples the capture to 30 Hz and preserves head, hand, base, and lift data.
+
+```bash
+python tools/replay/convert.py /path/to/vio-episode --output /tmp/xrzero-g1-lerobot
+python tools/replay/serve.py --dataset /tmp/xrzero-g1-lerobot
+```
+
+If you already have a compatible LeRobot dataset, pass its directory to `--dataset`. Open [http://127.0.0.1:8872](http://127.0.0.1:8872/). Press **Play**, drag the timeline, or select a point on a plot to seek. The player shows the recorded gripper poses, head-derived base and lift channels, and schematic geometry for the mobile platform.
+
+For a server running on a remote development machine, forward the loopback port before opening the same URL locally.
+
+```bash
+ssh -N -L 8872:127.0.0.1:8872 <development-host>
+```
 
 ## Contributors
 
