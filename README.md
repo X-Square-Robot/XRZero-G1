@@ -1,11 +1,18 @@
 # XRZero-G1
 
+<p align="center">
+  <a href="#overview"><img src="https://img.shields.io/badge/Project-Overview-2f6c52" alt="Project overview" height="28"></a>
+  <a href="https://x2robot.com/pages/quanxtazero"><img src="https://img.shields.io/badge/Product-QUANXTA%20Zero-27665f" alt="QUANXTA Zero product page" height="28"></a>
+  <a href="https://github.com/X-Square-Robot/XRZero-G1/tree/main/tools/replay"><img src="https://img.shields.io/badge/Code-GitHub-24292f?logo=github" alt="Replay source code on GitHub" height="28"></a>
+  <a href="#umi-viewer"><img src="https://img.shields.io/badge/Replay-UMI%20Viewer-336b9b" alt="UMI Viewer setup" height="28"></a>
+</p>
+
 **From human demonstrations to robot capabilities.**
 
 XRZero-G1 is a visual-inertial data collection system from the **X Square Robot Team**. It captures human demonstrations of tabletop and mobile manipulation without requiring a robot at the collection site, connecting portable data collection with robot policy learning and evaluation.
 
 <p align="center">
-  <img src="assets/readme/zero-g1-first-person.jpg" alt="First-person view of the two XRZero-G1 capture grippers" width="960">
+  <img src="assets/readme/whole-body-transfer.webp" alt="Standing and crouching Zero-G1 operators, with an arrow pointing to six mobile and tabletop robot platforms" width="100%">
 </p>
 
 ## News
@@ -28,6 +35,10 @@ The system combines a head-mounted visual-inertial interface with two handheld g
 - **Data curation:** review tracking continuity, synchronization, and task boundaries before constructing training samples.
 - **Policy adaptation:** use robot-free target-task demonstrations for post-training.
 - **Robot evaluation:** assess execution, task completion, generalization, and failure modes on the target platform.
+
+<p align="center">
+  <img src="assets/readme/zero-g1-first-person.jpg" alt="First-person view of the two XRZero-G1 capture grippers" width="960">
+</p>
 
 ## Whole-body mobile manipulation
 
