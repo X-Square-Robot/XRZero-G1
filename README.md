@@ -73,7 +73,12 @@ ssh -N -L 8872:127.0.0.1:8872 <development-host>
 
 ## Contributors
 
-James Wang<sup>*</sup>, Primo Pu<sup>*</sup>, Twilight Tang<sup>*</sup>, Morri Qu<sup>*</sup>, Hansom Wu<sup>*</sup>, Sephiroth Tan<sup>*</sup>, Will Tian<sup>*</sup>, Ziwei Zeng<sup>*</sup>, Dashan Zhang<sup>*</sup>, Felix Yan<sup>*</sup>, PS Zhang, Ryan Yu, Colin Cai, Liam Song, Shalfun Li, Lian Ruan, Chris Pan, Vincent Chen, Qian Wang, Roy Gan<sup>†</sup>, Hao Wang<sup>‡</sup>.
+James Wang<sup>*</sup>, Primo Pu<sup>*</sup>, Twilight Tang<sup>*</sup>, Morri Qu<sup>*</sup>, Hansom
+Wu<sup>*</sup>, Sephiroth Tan<sup>*</sup>, Cosmo Chen<sup>*</sup>, Will Tian<sup>*</sup>, Asuka
+Zeng<sup>*</sup>, Mount Zhang<sup>*</sup>, Felix Yan<sup>*</sup>, PS Zhang, Ryan Yu, Colin Cai, Lily Li, Charles
+Shen, Chris Pan, Jacky Xu, Shihao Han, Evan Yang, Viggo Chen, Tim Ding, Frank Zhang, Ethan Yin, Liam Song,
+Claire Zhao, Shalfun Li, Lian Ruan, Howard Chen, Vincent Chen, Qian Wang, Roy Gan<sup>†</sup>, Hao
+Wang<sup>‡</sup>.
 
 <sup>*</sup> Core contributors · <sup>†</sup> Project leader · <sup>‡</sup> Corresponding author
 
