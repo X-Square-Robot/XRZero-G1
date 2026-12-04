@@ -1,18 +1,20 @@
-# XRZero-G1
+# XRZero-G1: Zero-Shot Whole-Body Loco-Manipulation from Robot-Free Data
+
+<p align="center"><strong>X Square Robot Team</strong> · <a href="#contributors">Contributors</a></p>
 
 <p align="center">
   <a href="#overview"><img src="https://img.shields.io/badge/Project-Overview-2f6c52" alt="Project overview" height="28"></a>
   <a href="https://x2robot.com/pages/quanxtazero"><img src="https://img.shields.io/badge/Product-QUANXTA%20Zero-27665f" alt="QUANXTA Zero product page" height="28"></a>
   <a href="https://github.com/X-Square-Robot/XRZero-G1/tree/main/tools/replay"><img src="https://img.shields.io/badge/Code-GitHub-24292f?logo=github" alt="Replay source code on GitHub" height="28"></a>
   <a href="#umi-viewer"><img src="https://img.shields.io/badge/Replay-UMI%20Viewer-336b9b" alt="UMI Viewer setup" height="28"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-57606a" alt="BibTeX citation" height="28"></a>
 </p>
 
-**From human demonstrations to robot capabilities.**
-
-XRZero-G1 is a visual-inertial data collection system from the **X Square Robot Team**. It captures human demonstrations of tabletop and mobile manipulation without requiring a robot at the collection site, connecting portable data collection with robot policy learning and evaluation.
+XRZero-G1 uses portable visual-inertial odometry (VIO) to collect robot-free human demonstrations of tabletop and whole-body mobile manipulation. The system captures locomotion, height changes, and coordinated two-handed manipulation within the same episode. Policies post-trained on human demonstrations alone for the target task can transfer to different robot platforms.
 
 <p align="center">
-  <img src="assets/readme/whole-body-transfer.webp" alt="Standing and crouching Zero-G1 operators, with an arrow pointing to six mobile and tabletop robot platforms" width="100%">
+  <img src="assets/readme/whole-body-transfer.webp" alt="Standing and crouching Zero-G1 operators, with an arrow pointing to six mobile and tabletop robot platforms" width="100%"><br>
+  <em>Whole-body demonstrations support skill transfer across mobile and tabletop robots.</em>
 </p>
 
 ## News
@@ -98,3 +100,27 @@ Wang<sup>‡</sup>.
 - [QUANXTA Zero product overview](https://x2robot.com/pages/quanxtazero)
 - [XRZero-G0](https://github.com/X-Square-Robot/XRZero-G0)
 - [WALL-OSS / Wall-X](https://github.com/X-Square-Robot/wall-x)
+
+## Citation
+
+If you use XRZero-G1 in your research, cite the project as follows.
+
+```bibtex
+@misc{wang2026xrzerog1,
+  title = {{XRZero-G1}: Zero-Shot Whole-Body Loco-Manipulation from Robot-Free Data},
+  author = {Wang, James and Pu, Primo and Tang, Twilight and
+            Qu, Morri and Wu, Hansom and Tan, Sephiroth and
+            Chen, Cosmo and Tian, Will and Zeng, Asuka and
+            Zhang, Mount and Yan, Felix and Zhang, PS and
+            Yu, Ryan and Cai, Colin and Li, Lily and
+            Shen, Charles and Pan, Chris and Xu, Jacky and
+            Han, Shihao and Yang, Evan and Chen, Viggo and
+            Ding, Tim and Zhang, Frank and Yin, Ethan and
+            Song, Liam and Zhao, Claire and Li, Shalfun and
+            Ruan, Lian and Chen, Howard and Chen, Vincent and
+            Wang, Qian and Gan, Roy and Wang, Hao},
+  year = {2026},
+  howpublished = {X Square Robot GitHub repository},
+  url = {https://github.com/X-Square-Robot/XRZero-G1}
+}
+```
