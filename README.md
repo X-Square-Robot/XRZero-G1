@@ -19,7 +19,7 @@ XRZero-G1 uses portable visual-inertial odometry (VIO) to collect robot-free hum
 
 ## News
 
-- **2026-12-05** — Added the UMI Viewer and a converter for Zero-G1 VIO recordings in LeRobot v3.
+- **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter for Zero-G1 VIO recordings, a [bundled replay episode](data/vio-snack-pickup/), and the [EX001 robot model](assets/robots/ex001/).
 - **2026-11-30:** Initialized the XRZero-G1 repository with the project overview and contributor information.
 
 ## Overview
@@ -60,29 +60,38 @@ Robot-free target-task post-training means that the adaptation stage uses human 
 
 The UMI Viewer reads [LeRobotDataset v3.0](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) Parquet files, episode metadata, and aligned MP4 video. Three camera views play alongside a 3D reconstruction of the recorded trajectories and plots for the wrists, grippers, planar base, and lift.
 
-Install Python 3.10 or later and Node.js 20 or later. From the repository root, install the viewer dependencies.
+### Start the UMI Viewer
+
+The viewer opens the bundled [VIO snack-pickup example](data/vio-snack-pickup/) by default. It contains one demonstration with 466 frames at 30 Hz, with synchronized head and wrist video.
+
+Install Python 3.10 or later and Node.js 20 or later. Run the following from the repository root.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r tools/replay/requirements.txt
 npm ci --prefix tools/replay
+python tools/replay/serve.py
 ```
 
-Convert a Zero-G1 recording and start playback. The input directory must contain the pose JSON, task instruction, and synchronized head-left and wrist MP4 streams. The converter resamples the capture to 30 Hz and preserves head, hand, base, and lift data.
-
-```bash
-python tools/replay/convert.py /path/to/vio-episode --output /tmp/xrzero-g1-lerobot
-python tools/replay/serve.py --dataset /tmp/xrzero-g1-lerobot
-```
-
-If you already have a compatible LeRobot dataset, pass its directory to `--dataset`. Open [http://127.0.0.1:8872](http://127.0.0.1:8872/). Press **Play**, drag the timeline, or select a point on a plot to seek. The player shows the recorded gripper poses, head-derived base and lift channels, and schematic geometry for the mobile platform.
+Open [http://127.0.0.1:8872](http://127.0.0.1:8872/). Press **Play**, drag the timeline, or select a point on a plot to seek. The player shows the recorded gripper poses, head-derived base and lift channels, and schematic geometry for the mobile platform.
 
 For a server running on a remote development machine, forward the loopback port before opening the same URL locally.
 
 ```bash
 ssh -N -L 8872:127.0.0.1:8872 <development-host>
 ```
+
+### Replay your own recording
+
+To convert a Zero-G1 recording, provide the pose JSON, task instruction, and synchronized head-left and wrist MP4 streams. The converter resamples the capture to 30 Hz and preserves head, hand, base, and lift data.
+
+```bash
+python tools/replay/convert.py /path/to/vio-episode --output /tmp/xrzero-g1-lerobot
+python tools/replay/serve.py --dataset /tmp/xrzero-g1-lerobot
+```
+
+If you already have a compatible LeRobot dataset, point `--dataset` at its directory.
 
 ## EX001 robot model
 
