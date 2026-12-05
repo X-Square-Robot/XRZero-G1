@@ -84,6 +84,10 @@ For a server running on a remote development machine, forward the loopback port 
 ssh -N -L 8872:127.0.0.1:8872 <development-host>
 ```
 
+## EX001 robot model
+
+The [EX001 URDF and meshes](assets/robots/ex001/) are available for use in a URDF-compatible simulator or visualizer. Open [`ex001_robot.urdf`](assets/robots/ex001/ex001_robot.urdf) and keep the accompanying `mesh/` directory alongside it. The G1 UMI Viewer displays the captured grippers and a schematic mobile platform. The model files are distributed under [Apache 2.0](assets/robots/ex001/LICENSE).
+
 ## Contributors
 
 James Wang<sup>*</sup>, Primo Pu<sup>*</sup>, Twilight Tang<sup>*</sup>, Morri Qu<sup>*</sup>, Hansom
