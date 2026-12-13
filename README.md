@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="docs/XRZero-G1-Technical-Report.pdf"><img src="https://img.shields.io/badge/Paper-Technical%20Report%20(PDF)-b31b1b" alt="XRZero-G1 Technical Report PDF" height="28"></a>
+  <a href="https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h"><img src="https://img.shields.io/badge/Dataset-XRZero--G1%20100h-ffd21e?logo=huggingface&logoColor=000" alt="XRZero-G1-Data-Preview-100h on Hugging Face" height="28"></a>
   <a href="#overview"><img src="https://img.shields.io/badge/Project-Overview-2f6c52" alt="Project overview" height="28"></a>
   <a href="https://x2robot.com/en/news/6a46341cc7feadddbc603a33"><img src="https://img.shields.io/badge/Product-QUANXTA%20Zero-27665f" alt="QUANXTA Zero product page" height="28"></a>
   <a href="https://github.com/X-Square-Robot/XRZero-G1/tree/main/tools/replay"><img src="https://img.shields.io/badge/Code-GitHub-24292f?logo=github" alt="Replay source code on GitHub" height="28"></a>
@@ -20,6 +21,7 @@ XRZero-G1 uses portable visual-inertial odometry (VIO) to collect robot-free hum
 
 ## News
 
+- **2026-12-14** — Released the [XRZero-G1-Data-Preview-100h](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h) dataset preview on Hugging Face.
 - **2026-12-13** — Released the [XRZero-G1 Technical Report (PDF)](docs/XRZero-G1-Technical-Report.pdf) covering portable VIO capture fidelity, capture error-sensitivity analysis, automated curation, tactile transfer, tabletop scaling, and fixed-budget robot-free UMI DAgger.
 - **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter for Zero-G1 VIO recordings, a [bundled replay episode](data/vio-snack-pickup/), and the [EX001 robot model](assets/robots/ex001/).
 - **2026-11-30:** Initialized the XRZero-G1 repository with the project overview and contributor information.
@@ -113,6 +115,7 @@ Wang<sup>‡</sup>.
 ## Related resources
 
 - [XRZero-G1 Technical Report (PDF)](docs/XRZero-G1-Technical-Report.pdf)
+- [XRZero-G1-Data-Preview-100h (Hugging Face)](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h)
 - [QUANXTA Zero product overview](https://x2robot.com/en/news/6a46341cc7feadddbc603a33)
 - [XRZero-G0](https://github.com/X-Square-Robot/XRZero-G0)
 - [WALL-OSS / Wall-X](https://github.com/X-Square-Robot/wall-x)
