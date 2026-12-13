@@ -6,7 +6,7 @@
   <a href="docs/XRZero-G1-Technical-Report.pdf"><img src="https://img.shields.io/badge/Paper-Technical%20Report%20(PDF)-b31b1b" alt="XRZero-G1 Technical Report PDF" height="28"></a>
   <a href="https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h"><img src="https://img.shields.io/badge/Dataset-XRZero--G1%20100h-ffd21e?logo=huggingface&logoColor=000" alt="XRZero-G1-Data-Preview-100h on Hugging Face" height="28"></a>
   <a href="#overview"><img src="https://img.shields.io/badge/Project-Overview-2f6c52" alt="Project overview" height="28"></a>
-  <a href="https://x2robot.com/en/news/6a46341cc7feadddbc603a33"><img src="https://img.shields.io/badge/Product-QUANXTA%20Zero-27665f" alt="QUANXTA Zero product page" height="28"></a>
+  <a href="https://x2robot.com/en/pages/quanxtazero"><img src="https://img.shields.io/badge/Product-QUANXTA%20Zero-27665f" alt="QUANXTA Zero product page" height="28"></a>
   <a href="https://github.com/X-Square-Robot/XRZero-G1/tree/main/tools/replay"><img src="https://img.shields.io/badge/Code-GitHub-24292f?logo=github" alt="Replay source code on GitHub" height="28"></a>
   <a href="#umi-viewer"><img src="https://img.shields.io/badge/Replay-UMI%20Viewer-336b9b" alt="UMI Viewer setup" height="28"></a>
   <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-57606a" alt="BibTeX citation" height="28"></a>
@@ -116,7 +116,7 @@ Wang<sup>‡</sup>.
 
 - [XRZero-G1 Technical Report (PDF)](docs/XRZero-G1-Technical-Report.pdf)
 - [XRZero-G1-Data-Preview-100h (Hugging Face)](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h)
-- [QUANXTA Zero product overview](https://x2robot.com/en/news/6a46341cc7feadddbc603a33)
+- [QUANXTA Zero product overview](https://x2robot.com/en/pages/quanxtazero)
 - [XRZero-G0](https://github.com/X-Square-Robot/XRZero-G0)
 - [WALL-OSS / Wall-X](https://github.com/X-Square-Robot/wall-x)
 
