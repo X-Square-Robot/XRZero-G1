@@ -3,8 +3,9 @@
 <p align="center"><strong>X Square Robot Team</strong> · <a href="#contributors">Contributors</a></p>
 
 <p align="center">
+  <a href="docs/XRZero-G1-Technical-Report.pdf"><img src="https://img.shields.io/badge/Paper-Technical%20Report%20(PDF)-b31b1b" alt="XRZero-G1 Technical Report PDF" height="28"></a>
   <a href="#overview"><img src="https://img.shields.io/badge/Project-Overview-2f6c52" alt="Project overview" height="28"></a>
-  <a href="https://x2robot.com/pages/quanxtazero"><img src="https://img.shields.io/badge/Product-QUANXTA%20Zero-27665f" alt="QUANXTA Zero product page" height="28"></a>
+  <a href="https://x2robot.com/en/news/6a46341cc7feadddbc603a33"><img src="https://img.shields.io/badge/Product-QUANXTA%20Zero-27665f" alt="QUANXTA Zero product page" height="28"></a>
   <a href="https://github.com/X-Square-Robot/XRZero-G1/tree/main/tools/replay"><img src="https://img.shields.io/badge/Code-GitHub-24292f?logo=github" alt="Replay source code on GitHub" height="28"></a>
   <a href="#umi-viewer"><img src="https://img.shields.io/badge/Replay-UMI%20Viewer-336b9b" alt="UMI Viewer setup" height="28"></a>
   <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-57606a" alt="BibTeX citation" height="28"></a>
@@ -19,6 +20,7 @@ XRZero-G1 uses portable visual-inertial odometry (VIO) to collect robot-free hum
 
 ## News
 
+- **2026-12-13** — Released the [XRZero-G1 Technical Report (PDF)](docs/XRZero-G1-Technical-Report.pdf) covering portable VIO capture fidelity, capture error-sensitivity analysis, automated curation, tactile transfer, tabletop scaling, and fixed-budget robot-free UMI DAgger.
 - **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter for Zero-G1 VIO recordings, a [bundled replay episode](data/vio-snack-pickup/), and the [EX001 robot model](assets/robots/ex001/).
 - **2026-11-30:** Initialized the XRZero-G1 repository with the project overview and contributor information.
 
@@ -39,7 +41,7 @@ The system combines a head-mounted visual-inertial interface with two handheld g
 - **Robot evaluation:** assess execution, task completion, generalization, and failure modes on the target platform.
 
 <p align="center">
-  <img src="assets/readme/zero-g1-first-person.jpg" alt="First-person view of the two XRZero-G1 capture grippers" width="960">
+  <img src="assets/readme/zero-g1-first-person.jpg" alt="First-person view of the two XRZero-G1 capture grippers writing XRZero-G1 on a whiteboard" width="960">
 </p>
 
 ## Whole-body mobile manipulation
@@ -100,9 +102,9 @@ The [EX001 URDF and meshes](assets/robots/ex001/) are available for use in a URD
 ## Contributors
 
 James Wang<sup>*</sup>, Primo Pu<sup>*</sup>, Twilight Tang<sup>*</sup>, Morri Qu<sup>*</sup>, Hansom
-Wu<sup>*</sup>, Sephiroth Tan<sup>*</sup>, Cosmo Chen<sup>*</sup>, Will Tian<sup>*</sup>, Asuka
-Zeng<sup>*</sup>, Mount Zhang<sup>*</sup>, Felix Yan<sup>*</sup>, PS Zhang, Ryan Yu, Colin Cai, Lily Li, Charles
-Shen, Chris Pan, Jacky Xu, Shihao Han, Evan Yang, Viggo Chen, Tim Ding, Frank Zhang, Ethan Yin, Liam Song,
+Wu<sup>*</sup>, Sephiroth Tan<sup>*</sup>, Cosmo Chen<sup>*</sup>, Colin Cai<sup>*</sup>, Will Tian<sup>*</sup>, Asuka
+Zeng<sup>*</sup>, Mount Zhang<sup>*</sup>, Felix Yan<sup>*</sup>, PS Zhang, Ryan Yu, Lily Li, Charles
+Shen, Chris Pan, Jacky Xu, Shihao Han, Evan Yang, Wingmun Fung, Viggo Chen, Tim Ding, Frank Zhang, Ethan Yin, Liam Song,
 Claire Zhao, Shalfun Li, Lian Ruan, Howard Chen, Vincent Chen, Qian Wang, Roy Gan<sup>†</sup>, Hao
 Wang<sup>‡</sup>.
 
@@ -110,7 +112,8 @@ Wang<sup>‡</sup>.
 
 ## Related resources
 
-- [QUANXTA Zero product overview](https://x2robot.com/pages/quanxtazero)
+- [XRZero-G1 Technical Report (PDF)](docs/XRZero-G1-Technical-Report.pdf)
+- [QUANXTA Zero product overview](https://x2robot.com/en/news/6a46341cc7feadddbc603a33)
 - [XRZero-G0](https://github.com/X-Square-Robot/XRZero-G0)
 - [WALL-OSS / Wall-X](https://github.com/X-Square-Robot/wall-x)
 
@@ -123,11 +126,12 @@ If you use XRZero-G1 in your research, cite the project as follows.
   title = {{XRZero-G1}: Zero-Shot Whole-Body Loco-Manipulation from Robot-Free Data},
   author = {Wang, James and Pu, Primo and Tang, Twilight and
             Qu, Morri and Wu, Hansom and Tan, Sephiroth and
-            Chen, Cosmo and Tian, Will and Zeng, Asuka and
-            Zhang, Mount and Yan, Felix and Zhang, PS and
-            Yu, Ryan and Cai, Colin and Li, Lily and
+            Chen, Cosmo and Cai, Colin and Tian, Will and
+            Zeng, Asuka and Zhang, Mount and Yan, Felix and
+            Zhang, PS and Yu, Ryan and Li, Lily and
             Shen, Charles and Pan, Chris and Xu, Jacky and
-            Han, Shihao and Yang, Evan and Chen, Viggo and
+            Han, Shihao and Yang, Evan and Fung, Wingmun and
+            Chen, Viggo and
             Ding, Tim and Zhang, Frank and Yin, Ethan and
             Song, Liam and Zhao, Claire and Li, Shalfun and
             Ruan, Lian and Chen, Howard and Chen, Vincent and
