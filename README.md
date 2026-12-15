@@ -1,4 +1,4 @@
-# XRZero-G1: Zero-Shot Whole-Body Loco-Manipulation from Robot-Free Data
+# XRZero-G1: Cross-Embodiment Whole-Body Loco-Manipulation from Robot-Free Data
 
 <p align="center"><strong>X Square Robot Team</strong> · <a href="#contributors">Contributors</a></p>
 
@@ -126,7 +126,7 @@ If you use XRZero-G1 in your research, cite the project as follows.
 
 ```bibtex
 @misc{wang2026xrzerog1,
-  title = {{XRZero-G1}: Zero-Shot Whole-Body Loco-Manipulation from Robot-Free Data},
+  title = {{XRZero-G1}: Cross-Embodiment Whole-Body Loco-Manipulation from Robot-Free Data},
   author = {Wang, James and Pu, Primo and Tang, Twilight and
             Qu, Morri and Wu, Hansom and Tan, Sephiroth and
             Chen, Cosmo and Cai, Colin and Tian, Will and
