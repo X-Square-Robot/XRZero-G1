@@ -34,13 +34,25 @@ The system combines a head-mounted visual-inertial interface with two handheld g
   <img src="assets/readme/zero-g1-capture-kit.webp" alt="QUANXTA Zero-G1 head-mounted VIO tracker and two handheld grippers" width="560">
 </p>
 
-### Data pipeline
+### Data pipeline & UMI Post-Training Harness
 
-- **Multimodal collection:** capture human demonstrations of single-arm, bimanual, and mobile manipulation.
-- **Motion processing:** align visual and motion streams, preserve calibration and coordinate conventions, and prepare trajectories for robot-specific action mapping.
-- **Data curation:** review tracking continuity, synchronization, and task boundaries before constructing training samples.
-- **Policy adaptation:** use robot-free target-task demonstrations for post-training.
-- **Robot evaluation:** assess execution, task completion, generalization, and failure modes on the target platform.
+- **Multimodal collection:** capture robot-free human demonstrations of single-arm, bimanual, and mobile manipulation—reaching **2×** the throughput of mobile robot teleoperation while enabling contact-sensitive, high-dexterity tasks infeasible via teleoperation (such as threading zip ties).
+- **Motion processing:** align visual and motion streams via our Whole-Body Localization Foundation Model, preserve calibration and dual-frame coordinate conventions ($W, B$), and map trajectories for robot-specific control.
+- **Data curation:** two-tier automated Data Agent enforces `<3`-frame synchronization (`<100 ms` at 30 Hz), pose-jump checks (`>80%` pass rate), and unified L3–L0 temporal annotations.
+- **UMI Post-Training Harness:** automates data screening, multi-embodiment physical retargeting, cross-embodiment visual alignment, reprojection QC, and automated `WALL-OSS-1.0` post-training & checkpoint selection with strictly zero target-task robot demonstrations.
+- **Robot evaluation & UMI DAgger loop:** evaluate closed-loop execution on heterogeneous physical robots; deployment failures and OOD states guide targeted robot-free **UMI DAgger** human recovery capture and automated re-curation.
+
+## Key results
+
+Evaluated across **18 real-world tasks (740 held-out trials)** spanning **QUANTA X1 Pro**, **QUANTA X2**, and **TeleTwin Desktop** with **zero target-task robot demonstrations in post-training**:
+
+| Benchmark | Headline Result | Key Comparison |
+| --- | --- | --- |
+| **Optical MoCap Tracking Fidelity** | **1.44 mm** head / **3.75 mm** dual-hand mean APE | **98.73%** within 10 mm; **6.84 mm** P95; **~67×** fewer `>50 mm` outliers than VR-based G0 (`1/33,752` vs. `56/28,215`) |
+| **Collection Throughput** | **2×** mobile teleoperation rate | Preserves G0 tabletop gains (`1.71×–2.33×`) and unlocks teleoperation-infeasible dexterity (e.g., zip-tie threading) |
+| **Contact-Rich Tactile Suite (4 tasks)** | **80.0%** mean success (`32/40`) | **+12.5 pp** over vision-only `WALL-OSS-1.0` (`67.5%`); **2×** `π₀.₅ + Tactile` (`40.0%`) |
+| **Tabletop Scaling (6 tasks, 3 robots)** | **93.3%** peak mean success (`56/60`) | 3 tasks at **100%**, 2 at **90%**, 1 at **80%** with zero target-task robot demonstrations |
+| **Whole-Body Mobile Suite (8 tasks)** | **63.75%** mean success (`51/80`) | Fixed-budget 5% robot-free **UMI DAgger** adds **+10.0 pp** over nominal `WALL-OSS-1.0` (`53.75%`); ~2× `GR00T N1.7` (`32.5%`) & `π₀.₅` (`30.0%`) |
 
 <p align="center">
   <img src="assets/readme/zero-g1-first-person.jpg" alt="First-person view of the two XRZero-G1 capture grippers writing XRZero-G1 on a whiteboard" width="960">
@@ -101,10 +113,16 @@ If you already have a compatible LeRobot dataset, point `--dataset` at its direc
 
 The [QUANTA X1 (EX001) URDF and meshes](assets/robots/ex001/) are available for use in a URDF-compatible simulator or visualizer. Open [`ex001_robot.urdf`](assets/robots/ex001/ex001_robot.urdf) and keep the accompanying `mesh/` directory alongside it. The G1 UMI Viewer displays the captured grippers and a schematic mobile platform. The model files are distributed under [Apache 2.0](assets/robots/ex001/LICENSE).
 
+## Research highlights
+
+- **Pre-training fuel for embodied foundation models:** Decoupling capture from physical robots lets QUANXTA Zero-G1 and Zero-E0 gather synchronized visual, whole-body motion, and contact data across everyday homes, stores, and workplaces to scale foundation policies and world models.
+- **UMI-only mastery of fast, dexterous, and fine-grained skills:** Post-training strictly on UMI demonstrations—with zero target-task robot data—transfers human tempo, bimanual dexterity, and contact-sensitive precision (including teleoperation-infeasible tasks such as zip-tie threading, precision insertion, and deformable garment handling) for rapid commercial rollout.
+- **A sharp deployment blade as foundation models evolve:** Even as embodied foundation models grow stronger in generalization, last-mile commercial environments continually introduce new layouts, edge-case objects, and long-tail failures—where portable UMI remains the sharpest deployment weapon for zero-downtime on-site task customization and fixed-budget robot-free UMI DAgger recovery.
+
 ## Contributors
 
 James Wang<sup>*</sup>, Primo Pu<sup>*</sup>, Twilight Tang<sup>*</sup>, Morri Qu<sup>*</sup>, Hansom
-Wu<sup>*</sup>, Sephiroth Tan<sup>*</sup>, Cosmo Chen<sup>*</sup>, Colin Cai<sup>*</sup>, Will Tian<sup>*</sup>, Asuka
+Wu<sup>*</sup>, Colin Cai<sup>*</sup>, Sephiroth Tan<sup>*</sup>, Cosmo Chen<sup>*</sup>, Will Tian<sup>*</sup>, Asuka
 Zeng<sup>*</sup>, Mount Zhang<sup>*</sup>, Felix Yan<sup>*</sup>, PS Zhang, Ryan Yu, Lily Li, Charles
 Shen, Chris Pan, Jacky Xu, Shihao Han, Evan Yang, Wingmun Fung, Viggo Chen, Tim Ding, Frank Zhang, Ethan Yin, Liam Song,
 Claire Zhao, Shalfun Li, Lian Ruan, Howard Chen, Vincent Chen, Qian Wang, Roy Gan<sup>†</sup>, Hao
@@ -129,8 +147,8 @@ If you use XRZero-G1 in your research, cite the project as follows.
 @misc{wang2026xrzerog1,
   title = {{XRZero-G1}: Cross-Embodiment Whole-Body Loco-Manipulation from Robot-Free Data},
   author = {Wang, James and Pu, Primo and Tang, Twilight and
-            Qu, Morri and Wu, Hansom and Tan, Sephiroth and
-            Chen, Cosmo and Cai, Colin and Tian, Will and
+            Qu, Morri and Wu, Hansom and Cai, Colin and
+            Tan, Sephiroth and Chen, Cosmo and Tian, Will and
             Zeng, Asuka and Zhang, Mount and Yan, Felix and
             Zhang, PS and Yu, Ryan and Li, Lily and
             Shen, Charles and Pan, Chris and Xu, Jacky and
