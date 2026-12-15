@@ -23,8 +23,8 @@ XRZero-G1 uses portable visual-inertial odometry (VIO) to collect robot-free hum
 
 - **2026-12-14** — Released the [XRZero-G1-Data-Preview-100h](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h) dataset preview on Hugging Face.
 - **2026-12-13** — Released the [XRZero-G1 Technical Report (PDF)](docs/XRZero-G1-Technical-Report.pdf) covering portable VIO capture fidelity, capture error-sensitivity analysis, automated curation, tactile transfer, tabletop scaling, and fixed-budget robot-free UMI DAgger.
-- **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter for Zero-G1 VIO recordings, a [bundled replay episode](data/vio-snack-pickup/), and the [EX001 robot model](assets/robots/ex001/).
-- **2026-11-30:** Initialized the XRZero-G1 repository with the project overview and contributor information.
+- **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter for Zero-G1 VIO recordings, a [bundled replay episode](data/vio-snack-pickup/), and the [QUANTA X1 (EX001) robot model](assets/robots/ex001/).
+- **2026-11-30** — Initialized the XRZero-G1 repository with the project overview and contributor information.
 
 ## Overview
 
@@ -97,9 +97,9 @@ python tools/replay/serve.py --dataset /tmp/xrzero-g1-lerobot
 
 If you already have a compatible LeRobot dataset, point `--dataset` at its directory.
 
-## EX001 robot model
+## QUANTA X1 (EX001) robot model
 
-The [EX001 URDF and meshes](assets/robots/ex001/) are available for use in a URDF-compatible simulator or visualizer. Open [`ex001_robot.urdf`](assets/robots/ex001/ex001_robot.urdf) and keep the accompanying `mesh/` directory alongside it. The G1 UMI Viewer displays the captured grippers and a schematic mobile platform. The model files are distributed under [Apache 2.0](assets/robots/ex001/LICENSE).
+The [QUANTA X1 (EX001) URDF and meshes](assets/robots/ex001/) are available for use in a URDF-compatible simulator or visualizer. Open [`ex001_robot.urdf`](assets/robots/ex001/ex001_robot.urdf) and keep the accompanying `mesh/` directory alongside it. The G1 UMI Viewer displays the captured grippers and a schematic mobile platform. The model files are distributed under [Apache 2.0](assets/robots/ex001/LICENSE).
 
 ## Contributors
 
@@ -117,8 +117,9 @@ Wang<sup>‡</sup>.
 - [XRZero-G1 Technical Report (PDF)](docs/XRZero-G1-Technical-Report.pdf)
 - [XRZero-G1-Data-Preview-100h (Hugging Face)](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h)
 - [QUANXTA Zero product overview](https://x2robot.com/en/pages/quanxtazero)
-- [XRZero-G0](https://github.com/X-Square-Robot/XRZero-G0)
-- [WALL-OSS / Wall-X](https://github.com/X-Square-Robot/wall-x)
+- [XRZero-G0](https://github.com/X-Square-Robot/XRZero-G0) · [XRZero-G0-3K dataset](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K)
+- [WALL-OSS / Wall-X](https://github.com/X-Square-Robot/wall-x) · [WALL-OSS-1.0 technical blog](https://x2robot.com/blogs/wall-oss-1-en/)
+- [WALL-WM-2.0](https://github.com/X-Square-Robot/wall-wm-2.0)
 
 ## Citation
 
